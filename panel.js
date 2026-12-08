@@ -101,7 +101,10 @@
       fields.retries.textContent = '↻ ' + (state.reloads || 0) + ' · закрыто ' + (state.dialogDismissals || 0);
       fields.delay.textContent = state.delayMin + '–' + state.delayMax + ' с';
       fields.min.textContent = state.delayMin; fields.max.textContent = state.delayMax;
-      ui.querySelector('[data-range="min"]').value = state.delayMin;
+      const minRange = ui.querySelector('[data-range="min"]');
+      minRange.value = state.delayMin;
+      // At the upper limit only the minimum thumb can move left.
+      minRange.style.zIndex = minRange.value === minRange.max ? '1' : '';
       ui.querySelector('[data-range="max"]').value = state.delayMax;
       const fill = ui.querySelector('.rail i');
       fill.style.left = ((state.delayMin - 0.5) / 29.5 * 100) + '%';
